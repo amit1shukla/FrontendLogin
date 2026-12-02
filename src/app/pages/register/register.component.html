@@ -1,0 +1,34 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="brand-mark">A</div>
+    <p class="eyebrow">GET STARTED</p>
+    <h1>Create account</h1>
+    <p class="subtitle">Create your account to access the workspace.</p>
+
+    <form #form="ngForm" (ngSubmit)="onSubmit()">
+      <label for="username">Full name</label>
+      <input id="username" name="username" [(ngModel)]="username"
+             required minlength="2" maxlength="80" autocomplete="name"
+             placeholder="Your name">
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" [(ngModel)]="email"
+             required email autocomplete="email" placeholder="you@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password"
+             required minlength="8" maxlength="72" autocomplete="new-password"
+             placeholder="At least 8 characters">
+
+      <p class="hint">Use at least 8 characters.</p>
+      <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+      <button class="primary-button" type="submit"
+              [disabled]="form.invalid || loading">
+        {{ loading ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch-link">Already registered? <a routerLink="/login">Sign in</a></p>
+  </section>
+</main>
